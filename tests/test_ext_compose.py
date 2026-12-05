@@ -199,7 +199,9 @@ def test_execute_hooks_removes_temp_file_on_failure(
         paths.append(path)
         raise RuntimeError('hook failed')
 
-    monkeypatch.setattr('sugar.extensions.base.sh.xonsh', fail)
+    monkeypatch.setattr(
+        'sugar.extensions.base.sh.xonsh', fail, raising=False
+    )
     sugar_ext.hooks = {
         'pre-run': [
             {'name': 'h', 'targets': {'compose': ['build']}, 'run': 'echo'}
